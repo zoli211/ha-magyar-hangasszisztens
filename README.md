@@ -18,7 +18,7 @@ Az asszisztens alapneve Jarvis, ez telepítéskor átírható.
 
 ## Mi kell hozzá
 
-1. **Home Assistant 2026.12 vagy újabb**, és a **HACS** (Home Assistant Community Store). Ha a HACS még nincs fent: https://hacs.xyz/docs/use/
+1. **Home Assistant 2026.12 vagy újabb.** A telepítés a beépített **Marketplace**-szel megy (2026.11 óta ez váltotta a HACS-t), külön semmit nem kell hozzá feltenni.
 2. **Google AI Studio API-kulcs, bekapcsolt fizetős (prepaid) csomaggal.** Az ingyenes keretben a Gemini 3-as modellekhez nincs Google-keresés, és a felolvasó modell percenként csak 3 kérést enged, ami egy hangasszisztenshez kevés.
 3. **Telefon a Home Assistant alkalmazással** (vagy bármilyen Home Assistant hangeszköz).
 
@@ -30,10 +30,11 @@ Az asszisztens alapneve Jarvis, ez telepítéskor átírható.
 
 ## Telepítés
 
-1. **Repó hozzáadása a HACS-hoz** (egy kattintás, a Home Assistantod nyílik meg):
-   https://my.home-assistant.io/redirect/hacs_repository/?owner=zoli211&repository=ha-magyar-hangasszisztens&category=integration
-   Ott: Letöltés (Download).
-2. **Indítsd újra a Home Assistantot** (Beállítások, jobb felső menü, Újraindítás).
+1. **Repó hozzáadása a Marketplace-hez** (egy kattintás, a Home Assistantod nyílik meg):
+   https://my.home-assistant.io/redirect/marketplace_repository/?owner=zoli211&repository=ha-magyar-hangasszisztens&category=integration
+   Erősítsd meg az egyéni repó felvételét, majd: Telepítés (Install).
+   Kézzel is megy: Marketplace, jobb felső menü, Egyéni repók (Custom repositories), ide beírva: `https://github.com/zoli211/ha-magyar-hangasszisztens`, típus: integráció.
+2. **Ha a Home Assistant újraindítást kér, indítsd újra** (Beállítások, jobb felső menü, Újraindítás).
 3. **Az integráció felvétele:**
    https://my.home-assistant.io/redirect/config_flow_start/?domain=magyar_hangasszisztens
    Add meg az API-kulcsot, az asszisztens nevét és a hangot. A beállítóablakban mind a 16 hang meghallgatható (ugyanazt a két mondatot mondják); az alapértelmezett hang Orus.
@@ -101,7 +102,7 @@ Fizetős csomagnál a Google a beszélgetéseket nem használja a modelljei tan�
 
 ## Eltávolítás
 
-Az integráció törlésekor a Jarvis hangasszisztens és az általa felvett Google Gemini integráció is törlődik. Ha a Gemini integráció már korábban megvolt, abból csak a Jarvis-ügynök és a beszédfelismerő kerül ki. Végül a HACS-ban törölheted a letöltést.
+Az integráció törlésekor a Jarvis hangasszisztens és az általa felvett Google Gemini integráció is törlődik. Ha a Gemini integráció már korábban megvolt, abból csak a Jarvis-ügynök és a beszédfelismerő kerül ki. Végül a Marketplace-ben eltávolíthatod (Uninstall).
 
 ## Hogyan működik
 
