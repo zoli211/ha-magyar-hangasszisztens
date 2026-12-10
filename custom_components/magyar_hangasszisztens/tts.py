@@ -71,6 +71,31 @@ def _tisztit(szoveg: str) -> str:
     return szoveg.strip()
 
 
+_VISSZATART = 32768  # bájt (~0,7 s): a hang végén érkező C2PA-blokk miatt
+
+
+def _c2pa_levag(adat: bytes | bytearray) -> bytes:
+    """A Gemini a hang végére C2PA-tartalomhitelesítő (JUMBF) blokkot fűz; ezt
+    hangként lejátszva rövid zúgás hallatszik, ezért levágjuk.
+
+    A blokk egy `jumb` doboz (4 bájt hossz + `jumb` + `jumd` + `c2pa` címke),
+    amely a hang végéig tart; a legelső ilyen dobozt keressük.
+    """
+    adat = bytes(adat)
+    honnan = 0
+    while (j := adat.find(b"jumb", honnan)) >= 0:
+        if j >= 4:
+            hossz = int.from_bytes(adat[j - 4 : j], "big")
+            if j - 4 + hossz == len(adat) and adat[j + 8 : j + 12] == b"jumd":
+                eleje = j - 4
+                # Előtte „C2PA” jelölő + 4 bájtos hossz (little-endian) áll.
+                if adat[eleje - 8 : eleje - 4] == b"C2PA":
+                    eleje -= 8
+                return adat[: eleje - eleje % 2]
+        honnan = j + 1
+    return adat
+
+
 def _wav_fejlec_streamhez() -> bytes:
     """WAV-fejléc ismeretlen hosszra (a HA ezt streamként kezeli)."""
     csatorna, bitek = 1, 16
@@ -220,6 +245,8 @@ class MagyarGeminiTTS(TextToSpeechEntity):
         )
         for probalkozas in range(2):
             kiadott = 0
+            # A hang végét visszatartjuk, hogy a záró C2PA-blokkot le tudjuk vágni.
+            puffer = bytearray()
             try:
                 async for valasz in await kliens.aio.models.generate_content_stream(
                     model=modell, contents=tartalom, config=config
@@ -229,8 +256,19 @@ class MagyarGeminiTTS(TextToSpeechEntity):
                             continue
                         for resz in jelolt.content.parts:
                             if resz.inline_data and resz.inline_data.data:
-                                kiadott += len(resz.inline_data.data)
-                                yield resz.inline_data.data
+                                puffer.extend(resz.inline_data.data)
+                                kiad = len(puffer) - _VISSZATART
+                                kiad -= kiad % 2
+                                if kiad > 0:
+                                    kiadott += kiad
+                                    yield bytes(puffer[:kiad])
+                                    del puffer[:kiad]
+                if puffer:
+                    maradek = _c2pa_levag(puffer)
+                    if maradek:
+                        kiadott += len(maradek)
+                        yield maradek
+                    puffer.clear()
             except Exception as err:  # noqa: BLE001
                 hiba = str(err)
                 if kiadott:

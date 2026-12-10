@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Hungarian voice assistant",
-        "description": "Enter your Google AI Studio API key ({kulcs_url}). Speech recognition, answers, web search and speech synthesis are all done by Google Gemini. Billing (paid / prepaid tier) should be enabled for the key's Google project.",
+        "description": "Enter your Google AI Studio API key ({kulcs_url}). Speech recognition, answers, web search and speech synthesis are all done by Google Gemini. Billing (paid / prepaid tier) should be enabled for the key's Google project.\n\nYou can change the voice later.\n\n{mintak}",
         "data": {
           "api_key": "API key",
           "nev": "Assistant name",
@@ -32,7 +32,8 @@
         },
         "data_description": {
           "prompt_visszaallit": "You can edit the instructions in the Google Gemini integration, at the assistant's agent. This discards your own changes."
-        }
+        },
+        "description": "{mintak}"
       }
     }
   }

@@ -36,7 +36,7 @@ Az asszisztens alapneve Jarvis, ez telepítéskor átírható.
 2. **Indítsd újra a Home Assistantot** (Beállítások, jobb felső menü, Újraindítás).
 3. **Az integráció felvétele:**
    https://my.home-assistant.io/redirect/config_flow_start/?domain=magyar_hangasszisztens
-   Add meg az API-kulcsot, az asszisztens nevét és a hangot.
+   Add meg az API-kulcsot, az asszisztens nevét és a hangot. A beállítóablakban mind a 16 hang meghallgatható (ugyanazt a két mondatot mondják); az alapértelmezett hang Orus.
 
 Ennyi. A háttérben magától:
 
@@ -69,7 +69,7 @@ Tippek a jó működéshez:
 
 Beállítások → Eszközök és szolgáltatások → Magyar hangasszisztens → Beállítás (fogaskerék):
 
-- az asszisztens neve és hangja;
+- az asszisztens neve és hangja (a hangminták itt is meghallgathatók);
 - a beszédstílus (a felolvasónak szóló utasítás, például „lassabban, nyugodtan”);
 - az utasítások (prompt) visszaállítása az alapra.
 

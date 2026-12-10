@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Magyar hangasszisztens",
-        "description": "Add meg a Google AI Studio API-kulcsodat ({kulcs_url}). A beszédfelismerést, a válaszokat, a webkeresést és a felolvasást mind a Google Gemini végzi. A kulcshoz tartozó Google-projektben legyen bekapcsolva a fizetős (prepaid) csomag.",
+        "description": "Add meg a Google AI Studio API-kulcsodat ({kulcs_url}). A beszédfelismerést, a válaszokat, a webkeresést és a felolvasást mind a Google Gemini végzi. A kulcshoz tartozó Google-projektben legyen bekapcsolva a fizetős (prepaid) csomag.\n\nA hangot később is átállíthatod.\n\n{mintak}",
         "data": {
           "api_key": "API-kulcs",
           "nev": "Az asszisztens neve",
@@ -32,7 +32,8 @@
         },
         "data_description": {
           "prompt_visszaallit": "Az utasításokat a Google Gemini integrációban, az asszisztens ügynökénél tudod szerkeszteni. Ezzel a saját módosításaid elvesznek."
-        }
+        },
+        "description": "{mintak}"
       }
     }
   }

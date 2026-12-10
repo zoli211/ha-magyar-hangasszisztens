@@ -36,6 +36,7 @@ from .const import (
     HANGOK,
     LOGGER,
 )
+from .hangmintak import async_regisztral, lejatszok
 
 try:
     import probatio as vol
@@ -100,11 +101,15 @@ class MagyarHangasszisztensFlow(ConfigFlow, domain=DOMAIN):
                 vol.Required(CONF_HANG, default=ALAP_HANG): HANG_VALASZTO,
             }
         )
+        await async_regisztral(self.hass)
         return self.async_show_form(
             step_id="user",
             data_schema=sema,
             errors=hibak,
-            description_placeholders={"kulcs_url": "https://aistudio.google.com/app/apikey"},
+            description_placeholders={
+                "kulcs_url": "https://aistudio.google.com/app/apikey",
+                "mintak": lejatszok(),
+            },
         )
 
     @staticmethod
@@ -138,4 +143,11 @@ class MagyarOpciok(OptionsFlow):
                 vol.Required(CONF_PROMPT_VISSZAALLIT, default=False): BooleanSelector(),
             }
         )
-        return self.async_show_form(step_id="init", data_schema=sema)
+        await async_regisztral(self.hass)
+        return self.async_show_form(
+            step_id="init",
+            data_schema=sema,
+            description_placeholders={
+                "mintak": lejatszok(e.options.get(CONF_HANG, e.data.get(CONF_HANG, ALAP_HANG)))
+            },
+        )

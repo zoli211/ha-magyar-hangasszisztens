@@ -17,7 +17,7 @@ CONF_KESZ = "kesz"  # a Gemini-integráció és az asszisztens már be van áll�
 CONF_PROMPT_VISSZAALLIT = "prompt_visszaallit"
 
 ALAP_NEV = "Jarvis"
-ALAP_HANG = "charon"
+ALAP_HANG = "orus"
 
 # Modellek. A beszélgetés és a beszédfelismerés modelljét a beépített Gemini-
 # integráció választja (az ő ajánlott alapértéke), így a HA-frissítésekkel együtt
@@ -31,25 +31,27 @@ TTS_MINTAVETEL = 24000  # a Gemini TTS 24 kHz-es, 16 bites, mono PCM-et ad
 
 LLM_API_ID = "magyar_hangasszisztens"
 
-# A Gemini előre beépített hangjai (mind beszél magyarul).
+# A Gemini előre beépített hangjai (mind beszél magyarul); mindegyikhez van minta
+# a hangmintak/ mappában.
 HANGOK: dict[str, str] = {
-    "charon": "Charon (férfi, tárgyilagos)",
-    "orus": "Orus (férfi, határozott)",
-    "puck": "Puck (férfi, vidám)",
-    "fenrir": "Fenrir (férfi, élénk)",
-    "iapetus": "Iapetus (férfi, tiszta)",
-    "algieba": "Algieba (férfi, lágy)",
-    "achird": "Achird (férfi, barátságos)",
-    "sadaltager": "Sadaltager (férfi, tájékozott)",
-    "kore": "Kore (női, határozott)",
-    "zephyr": "Zephyr (női, világos)",
-    "aoede": "Aoede (női, könnyed)",
-    "leda": "Leda (női, fiatalos)",
-    "despina": "Despina (női, lágy)",
-    "sulafat": "Sulafat (női, meleg)",
-    "achernar": "Achernar (női, halk)",
-    "vindemiatrix": "Vindemiatrix (női, szelíd)",
+    "orus": "Orus (férfi)",
+    "charon": "Charon (férfi)",
+    "puck": "Puck (férfi)",
+    "fenrir": "Fenrir (férfi)",
+    "iapetus": "Iapetus (férfi)",
+    "algieba": "Algieba (férfi)",
+    "achird": "Achird (férfi)",
+    "sadaltager": "Sadaltager (férfi)",
+    "kore": "Kore (női)",
+    "zephyr": "Zephyr (női)",
+    "aoede": "Aoede (női)",
+    "leda": "Leda (női)",
+    "despina": "Despina (női)",
+    "sulafat": "Sulafat (női)",
+    "achernar": "Achernar (női)",
+    "vindemiatrix": "Vindemiatrix (női)",
 }
+MINTA_URL = f"/{DOMAIN}/hangmintak"
 
 ALAP_STILUS = (
     "Természetes, nyugodt, barátságos magyar beszéd, közepes tempóban, "
