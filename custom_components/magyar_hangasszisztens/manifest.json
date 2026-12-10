@@ -1,9 +1,17 @@
 {
   "domain": "magyar_hangasszisztens",
   "name": "Magyar hangasszisztens (Gemini)",
-  "codeowners": ["@zoli211"],
+  "codeowners": [
+    "@zoli211"
+  ],
   "config_flow": true,
-  "dependencies": ["assist_pipeline", "conversation", "google_generative_ai_conversation", "recorder"],
+  "dependencies": [
+    "assist_pipeline",
+    "conversation",
+    "google_generative_ai_conversation",
+    "http",
+    "recorder"
+  ],
   "documentation": "https://github.com/zoli211/ha-magyar-hangasszisztens",
   "integration_type": "service",
   "iot_class": "cloud_push",
