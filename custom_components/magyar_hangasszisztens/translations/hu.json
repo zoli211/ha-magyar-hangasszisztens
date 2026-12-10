@@ -1,0 +1,39 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Magyar hangasszisztens",
+        "description": "Add meg a Google AI Studio API-kulcsodat ({kulcs_url}). A beszédfelismerést, a válaszokat, a webkeresést és a felolvasást mind a Google Gemini végzi. A kulcshoz tartozó Google-projektben legyen bekapcsolva a fizetős (prepaid) csomag.",
+        "data": {
+          "api_key": "API-kulcs",
+          "nev": "Az asszisztens neve",
+          "hang": "Hang"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Az API-kulcs nem jó.",
+      "cannot_connect": "Nem sikerült elérni a Google-t. Ellenőrizd a kulcsot és az internetkapcsolatot.",
+      "unknown": "Váratlan hiba történt."
+    },
+    "abort": {
+      "single_instance_allowed": "Már be van állítva."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Az asszisztens beállításai",
+        "data": {
+          "nev": "Az asszisztens neve",
+          "hang": "Hang",
+          "stilus": "Beszédstílus (a felolvasónak szóló utasítás)",
+          "prompt_visszaallit": "Az asszisztens utasításainak (prompt) visszaállítása az alapra"
+        },
+        "data_description": {
+          "prompt_visszaallit": "Az utasításokat a Google Gemini integrációban, az asszisztens ügynökénél tudod szerkeszteni. Ezzel a saját módosításaid elvesznek."
+        }
+      }
+    }
+  }
+}

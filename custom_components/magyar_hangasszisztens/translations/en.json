@@ -1,0 +1,39 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hungarian voice assistant",
+        "description": "Enter your Google AI Studio API key ({kulcs_url}). Speech recognition, answers, web search and speech synthesis are all done by Google Gemini. Billing (paid / prepaid tier) should be enabled for the key's Google project.",
+        "data": {
+          "api_key": "API key",
+          "nev": "Assistant name",
+          "hang": "Voice"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid API key.",
+      "cannot_connect": "Could not reach Google. Check the key and the internet connection.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Assistant settings",
+        "data": {
+          "nev": "Assistant name",
+          "hang": "Voice",
+          "stilus": "Speaking style (instruction for the speech synthesizer)",
+          "prompt_visszaallit": "Reset the assistant's instructions (prompt) to default"
+        },
+        "data_description": {
+          "prompt_visszaallit": "You can edit the instructions in the Google Gemini integration, at the assistant's agent. This discards your own changes."
+        }
+      }
+    }
+  }
+}
