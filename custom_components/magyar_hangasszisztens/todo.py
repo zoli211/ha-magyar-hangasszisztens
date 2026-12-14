@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from datetime import date
+import json
+from pathlib import Path
 
 from homeassistant.components.todo import (
     TodoItem,
@@ -17,7 +19,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.storage import Store
 from homeassistant.util import ulid as ulid_util
 
-from .const import CONF_NEV, DOMAIN
+from .const import CONF_NEV, DOMAIN, LOGGER
 
 TAROLO_VERZIO = 1
 
@@ -48,11 +50,11 @@ class EmlekLista(TodoListEntity):
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
         """Inicializálás."""
         self.hass = hass
-        self._store: Store[list[dict]] = Store(
-            hass, TAROLO_VERZIO, f"{DOMAIN}.{entry.entry_id}.emlekek"
-        )
+        # Állandó kulcs (nem a bejegyzés azonosítója): az integráció törlése és
+        # újbóli felvétele után is megmaradnak az emlékek.
+        self._store: Store[list[dict]] = Store(hass, TAROLO_VERZIO, f"{DOMAIN}.emlekek")
         self._attr_unique_id = f"{entry.entry_id}_emlekek"
-        self._attr_name = "Emlékek"
+        self._attr_name = "emlékei"
         self._attr_icon = "mdi:brain"
         self._attr_todo_items = []
         self._attr_device_info = DeviceInfo(
@@ -65,7 +67,12 @@ class EmlekLista(TodoListEntity):
 
     async def async_betolt(self) -> None:
         """Mentett emlékek betöltése."""
-        adat = await self._store.async_load() or []
+        adat = await self._store.async_load()
+        if adat is None:
+            adat = await self.hass.async_add_executor_job(self._regi_emlekek)
+            if adat:
+                LOGGER.info("%d emlék átvéve a korábbi tárolóból", len(adat))
+                await self._store.async_save(adat)
         self._attr_todo_items = [
             TodoItem(
                 uid=e["uid"],
@@ -75,6 +82,27 @@ class EmlekLista(TodoListEntity):
             )
             for e in adat
         ]
+
+    def _regi_emlekek(self) -> list[dict]:
+        """A 0.2-es és korábbi, bejegyzésenkénti tárolók emlékei (a legújabb elöl)."""
+        mappa = Path(self.hass.config.path(".storage"))
+        fajlok = sorted(
+            mappa.glob(f"{DOMAIN}.*.emlekek"),
+            key=lambda f: f.stat().st_mtime,
+            reverse=True,
+        )
+        emlekek: list[dict] = []
+        latott: set[str] = set()
+        for f in fajlok:
+            try:
+                adat = json.loads(f.read_text(encoding="utf-8")).get("data") or []
+            except (OSError, ValueError):
+                continue
+            for e in adat:
+                if e.get("summary") and e.get("uid") not in latott:
+                    latott.add(e.get("uid"))
+                    emlekek.append(e)
+        return emlekek
 
     async def _ment(self) -> None:
         await self._store.async_save(

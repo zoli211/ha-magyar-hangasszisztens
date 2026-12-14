@@ -31,6 +31,16 @@ TTS_MINTAVETEL = 24000  # a Gemini TTS 24 kHz-es, 16 bites, mono PCM-et ad
 
 LLM_API_ID = "magyar_hangasszisztens"
 
+# A beszélgető ügynök biztonsági szűrői. A HA alapértéke (BLOCK_MEDIUM_AND_ABOVE)
+# magyar szövegnél gyakran téved: a családtagokról, emlékekről szóló ártalmatlan
+# válaszokat „zaklatásnak” sorolja, és a válasz helyett hibaüzenet jön.
+SZUROK = {
+    "harassment_block_threshold": "BLOCK_NONE",
+    "hate_block_threshold": "BLOCK_NONE",
+    "sexual_block_threshold": "BLOCK_ONLY_HIGH",
+    "dangerous_block_threshold": "BLOCK_ONLY_HIGH",
+}
+
 # A Gemini előre beépített hangjai (mind beszél magyarul); mindegyikhez van minta
 # a hangmintak/ mappában.
 HANGOK: dict[str, str] = {

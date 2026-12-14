@@ -9,7 +9,7 @@ Az asszisztens alapneve Jarvis, ez telepítéskor átírható.
 - **Házvezérlés magyarul:** lámpák, redőnyök, klíma, kapcsolók, zene, kapu, minden, amit a Home Assistantban kitettél a hangasszisztensnek. Vezérlés után csak annyit mond: „Kész.”
 - **Állapotok:** „Hány fok van a nappaliban?”, „Ég a lámpa a konyhában?”. Ha valamit nem lát a kitett eszközök között, rákeres az összes többi között is (ezeket csak olvassa, nem vezérli).
 - **Webkeresés Google-lel:** árfolyam, hírek, sporteredmények, nyitvatartás, máshol az időjárás.
-- **Emlékek:** „Jegyezd meg, hogy Kati születésnapja március 5-én van.” Később: „Mikor van Kati születésnapja?” Az emlékek a Home Assistantban egy listában látszanak (Jarvis emlékei), ott kézzel is szerkeszthetők vagy törölhetők. „Felejtsd el, hogy…” is működik.
+- **Emlékek:** „Jegyezd meg, hogy Kati születésnapja március 5-én van.” Később: „Mikor van Kati születésnapja?” Hangon javíttathatod („nem 5-én, hanem 6-án van”) vagy töröltetheted („Felejtsd el, hogy…”). Részletek lent, az [Emlékek](#emlékek) részben.
 - **Múltbeli értékek:** „Mennyi volt tegnap este a hőmérséklet a hálóban?”, „Mikor nyílt ki utoljára a bejárati ajtó?”
 - **Automatizmusok:** „Milyen automatizmusaink vannak?”, „Kapcsold ki az esti locsolást.”, „Futtasd le a reggeli rutint.”
 - **Kamerák:** „Itthon áll az autó?”, „Nyitva maradt a kapu?” Ilyenkor a Gemini megnézi a kamera mostani képét.
@@ -66,6 +66,24 @@ Tippek a jó működéshez:
 - Egy eszköznek több nevet (alias) is adhatsz: az entitás beállításainál, a hangasszisztensnél.
 - Amit csak lekérdezni kell, nem vezérelni, azt nem kötelező kitenni: azt is megtalálja, csak lassabban.
 
+## Emlékek
+
+Amit az asszisztens megjegyez, az egy listába kerül, amelyet a Home Assistantban meg is nézhetsz:
+
+1. Nyisd meg a Home Assistant alkalmazást (vagy a böngészős felületet).
+2. A bal felső menügombbal nyisd ki az oldalsávot, és válaszd a **Teendők listája** pontot.
+3. Válaszd a **Jarvis emlékei** listát (ha más nevet adtál az asszisztensnek, akkor azzal a névvel).
+
+Itt:
+
+- egy emlékre koppintva átírhatod a szövegét, vagy törölheted;
+- a kipipálás is törli az emléket;
+- új emléket is felvehetsz kézzel.
+
+Az asszisztens a változást azonnal tudja. Hangon is megy: „Mit jegyeztél meg rólunk?”, „Hol látom, amit megjegyeztél?”, „Kati születésnapja nem 5-én, hanem 6-án van”, „Felejtsd el, hogy…”.
+
+Az emlékek az integráció törlése és újbóli felvétele után is megmaradnak.
+
 ## Beállítások később
 
 Beállítások → Eszközök és szolgáltatások → Magyar hangasszisztens → Beállítás (fogaskerék):
@@ -98,6 +116,7 @@ Fizetős csomagnál a Google a beszélgetéseket nem használja a modelljei tan�
 - **Nem találja az eszközt:** nézd meg, ki van-e téve a hangasszisztensnek, és jó-e a neve meg a területe.
 - **„Most nem tudsz a neten keresni”:** nincs bekapcsolva a fizetős csomag, vagy elfogyott az egyenleg.
 - **Robothangon szól:** elfogyott a napi Gemini-felolvasási keret, a tartalék hang beszél. Reggel 9 után visszaáll.
+- **„Sorry, I had a problem getting a response from Google Generative AI. Reason: FinishReason.SAFETY”:** a Google biztonsági szűrője tévesen blokkolta a választ (magyar szövegnél, főleg családtagokról, emlékekről szóló válaszoknál fordult elő). A 0.2.1-es verzió óta az integráció a szűrőket megengedőbbre állítja; frissítés után indítsd újra a Home Assistantot.
 - **Naplók:** Beállítások → Rendszer → Naplók, keresés: „magyar_hangasszisztens”.
 
 ## Eltávolítás

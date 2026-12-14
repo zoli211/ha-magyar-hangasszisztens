@@ -29,6 +29,7 @@ from .const import (
     DOMAIN,
     GEMINI_DOMAIN,
     LLM_API_ID,
+    SZUROK,
     LOGGER,
     STT_PROMPT,
 )
@@ -105,6 +106,7 @@ def _ugynok_adat(entry: ConfigEntry, prompt: str | None) -> dict[str, Any]:
         "recommended": True,
         CONF_PROMPT: prompt if prompt is not None else alap_prompt(_nev(entry)),
         CONF_LLM_HASS_API: [llm.LLM_API_ASSIST, LLM_API_ID],
+        **SZUROK,
     }
 
 
@@ -149,6 +151,7 @@ async def async_beallit(hass: HomeAssistant, entry: ConfigEntry, *, prompt_ujra:
         apik = list(uj.get(CONF_LLM_HASS_API) or [])
         if LLM_API_ID not in apik:
             uj[CONF_LLM_HASS_API] = [*apik, LLM_API_ID]
+        uj.update(SZUROK)
         if uj != dict(ugynok.data) or ugynok.title != nev:
             hass.config_entries.async_update_subentry(gem, ugynok, data=uj, title=nev)
 
@@ -208,6 +211,25 @@ async def async_beallit(hass: HomeAssistant, entry: ConfigEntry, *, prompt_ujra:
     adat[CONF_PIPELINE] = pipeline_id
     adat[CONF_KESZ] = True
     hass.config_entries.async_update_entry(entry, data=adat)
+
+
+async def async_szurok_javitasa(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Régebbi telepítés: a biztonsági szűrők beállítása a meglévő ügynökön.
+
+    Minden induláskor lefut, de csak akkor módosít, ha a szűrők eltérnek.
+    """
+    gem = gemini_bejegyzes(hass, entry)
+    if gem is None:
+        return
+    ugynok = next((s for s in gem.subentries.values() if s.unique_id == UID_UGYNOK), None)
+    if ugynok is None:
+        return
+    if all(ugynok.data.get(k) == v for k, v in SZUROK.items()):
+        return
+    LOGGER.info("A beszélgető ügynök biztonsági szűrőinek beállítása")
+    hass.config_entries.async_update_subentry(
+        gem, ugynok, data={**ugynok.data, **SZUROK}
+    )
 
 
 async def async_eltavolit(hass: HomeAssistant, entry: ConfigEntry) -> None:

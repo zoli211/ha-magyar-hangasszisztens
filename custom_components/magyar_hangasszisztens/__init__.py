@@ -16,7 +16,7 @@ from homeassistant.const import EVENT_HOMEASSISTANT_STARTED, Platform
 from homeassistant.core import CoreState, Event, HomeAssistant
 from homeassistant.helpers import entity_registry as er, llm
 
-from .beallitas import async_beallit, async_eltavolit
+from .beallitas import async_beallit, async_eltavolit, async_szurok_javitasa
 from .const import CONF_API_KEY, CONF_KESZ, CONF_PROMPT_VISSZAALLIT, DOMAIN, LOGGER
 from .llm_api import MagyarAsszisztensAPI
 
@@ -53,7 +53,26 @@ async def async_setup_entry(hass: HomeAssistant, entry: MagyarConfigEntry) -> bo
 
     if not entry.data.get(CONF_KESZ):
         _beallitas_inditasa(hass, entry)
+    else:
+        _indulas_utan(hass, entry, partial(async_szurok_javitasa, hass, entry), "szurok")
     return True
+
+
+def _indulas_utan(hass: HomeAssistant, entry: MagyarConfigEntry, fuggveny: Any, nev: str) -> None:
+    """Egy korutin futtatása, amint a Home Assistant elindult."""
+
+    async def futtat(_: Event | None = None) -> None:
+        try:
+            await fuggveny()
+        except Exception:
+            LOGGER.exception("Hiba: %s", nev)
+
+    if hass.state is CoreState.running:
+        entry.async_create_background_task(hass, futtat(), f"{DOMAIN}_{nev}")
+    else:
+        entry.async_on_unload(
+            hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STARTED, futtat)
+        )
 
 
 def _beallitas_inditasa(hass: HomeAssistant, entry: MagyarConfigEntry, **kw: Any) -> None:
